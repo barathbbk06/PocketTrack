@@ -116,7 +116,11 @@ enum AppDestination {
         accountRepository: accountRepository,
         transactionRepository: transactionRepository,
       ),
-      AppDestination.wallets => const WalletsScreen(),
+      AppDestination.wallets => WalletsScreen(
+        categoryRepository: categoryRepository,
+        accountRepository: accountRepository,
+        transactionRepository: transactionRepository,
+      ),
       AppDestination.analytics => const AnalyticsScreen(),
       AppDestination.investments => const InvestmentsScreen(),
       AppDestination.savings => const SavingsScreen(),

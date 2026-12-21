@@ -46,6 +46,10 @@ class DefaultDataSeeder {
     await _seedAccountsIfEmpty();
   }
 
+  Future<void> seedWalletDefaultsIfEmpty() async {
+    await _seedAccountsIfEmpty();
+  }
+
   Future<void> _seedCategoriesIfEmpty(
     CategoryType type,
     List<String> names,

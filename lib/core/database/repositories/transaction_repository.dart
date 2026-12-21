@@ -8,6 +8,7 @@ abstract class TransactionRepository {
   Future<int> create(TransactionModel transaction);
   Future<TransactionModel?> getById(int id);
   Future<List<TransactionModel>> getAll({TransactionType? type});
+  Future<List<TransactionModel>> getByAccount(int accountId);
   Stream<List<TransactionModel>> watchAll({TransactionType? type});
   Future<bool> update(TransactionModel transaction);
   Future<int> delete(int id);
@@ -53,6 +54,17 @@ class DriftTransactionRepository implements TransactionRepository {
     if (type != null) {
       query.where((t) => t.type.equals(type.name));
     }
+    final rows = await query.get();
+    return rows.map(_toModel).toList(growable: false);
+  }
+
+  @override
+  Future<List<TransactionModel>> getByAccount(int accountId) async {
+    final query = _db.select(_db.transactions)
+      ..where(
+        (t) => t.accountId.equals(accountId) | t.toAccountId.equals(accountId),
+      )
+      ..orderBy([(t) => OrderingTerm.desc(t.transactionDate)]);
     final rows = await query.get();
     return rows.map(_toModel).toList(growable: false);
   }

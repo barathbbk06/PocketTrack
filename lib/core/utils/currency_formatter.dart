@@ -43,8 +43,8 @@ String _formatIndianGrouping(int value) {
 }
 
 /// Parses a user-entered INR string (up to 2 decimals) into integer paise.
-/// Returns `null` if the input is invalid or not greater than zero.
-int? parseInrToPaise(String raw) {
+/// Returns `null` if the input is invalid or (unless [allowZero] is true) not > 0.
+int? parseInrToPaise(String raw, {bool allowZero = false}) {
   final cleaned = raw.trim().replaceAll(',', '').replaceAll('₹', '');
   if (cleaned.isEmpty) {
     return null;
@@ -60,5 +60,8 @@ int? parseInrToPaise(String raw) {
   final paisePart = (match.group(2) ?? '').padRight(2, '0');
   final paise = int.tryParse(paisePart) ?? 0;
   final total = rupees * 100 + paise;
+  if (allowZero) {
+    return total >= 0 ? total : null;
+  }
   return total > 0 ? total : null;
 }

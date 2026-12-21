@@ -3,7 +3,7 @@ import '../models/category_model.dart';
 import '../repositories/account_repository.dart';
 import '../repositories/category_repository.dart';
 
-/// Seeds default income categories and payment accounts idempotently.
+/// Seeds default categories and payment accounts idempotently.
 class DefaultDataSeeder {
   const DefaultDataSeeder({
     required this.categoryRepository,
@@ -21,18 +21,46 @@ class DefaultDataSeeder {
     'Other',
   ];
 
+  static const List<String> defaultExpenseCategories = [
+    'Food',
+    'Water',
+    'Entertainment',
+    'Rent',
+    'Transport',
+    'Shopping',
+    'Education',
+    'Personal Care',
+    'Other',
+  ];
+
   Future<void> seedIncomeDefaultsIfEmpty() async {
-    final existingCategories = await categoryRepository.getAll(
-      type: CategoryType.income,
+    await _seedCategoriesIfEmpty(CategoryType.income, defaultIncomeSources);
+    await _seedAccountsIfEmpty();
+  }
+
+  Future<void> seedExpenseDefaultsIfEmpty() async {
+    await _seedCategoriesIfEmpty(
+      CategoryType.expense,
+      defaultExpenseCategories,
     );
-    if (existingCategories.isEmpty) {
-      for (final name in defaultIncomeSources) {
+    await _seedAccountsIfEmpty();
+  }
+
+  Future<void> _seedCategoriesIfEmpty(
+    CategoryType type,
+    List<String> names,
+  ) async {
+    final existing = await categoryRepository.getAll(type: type);
+    if (existing.isEmpty) {
+      for (final name in names) {
         await categoryRepository.create(
-          CategoryModel(name: name, type: CategoryType.income, isDefault: true),
+          CategoryModel(name: name, type: type, isDefault: true),
         );
       }
     }
+  }
 
+  Future<void> _seedAccountsIfEmpty() async {
     final existingAccounts = await accountRepository.getAll(
       includeArchived: true,
     );

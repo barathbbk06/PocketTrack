@@ -106,7 +106,11 @@ enum AppDestination {
   }) {
     return switch (this) {
       AppDestination.dashboard => const DashboardScreen(),
-      AppDestination.expenses => const ExpensesScreen(),
+      AppDestination.expenses => ExpensesScreen(
+        categoryRepository: categoryRepository,
+        accountRepository: accountRepository,
+        transactionRepository: transactionRepository,
+      ),
       AppDestination.income => IncomeScreen(
         categoryRepository: categoryRepository,
         accountRepository: accountRepository,

@@ -23,10 +23,7 @@ void main() {
         ),
       );
       await tester.pumpAndSettle();
-      expect(
-        find.text('Categorized daily expense management will appear here.'),
-        findsOneWidget,
-      );
+      expect(find.text('No expenses recorded'), findsOneWidget);
 
       // Open NavigationDrawer and navigate to Investments.
       await tester.tap(find.byTooltip('Open navigation menu'));

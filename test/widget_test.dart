@@ -13,7 +13,12 @@ void main() {
       expect(find.text('Dashboard'), findsAtLeastNWidgets(1));
 
       // Switch to Expenses via bottom NavigationBar.
-      await tester.tap(find.text('Expenses'));
+      await tester.tap(
+        find.descendant(
+          of: find.byType(NavigationBar),
+          matching: find.text('Expenses'),
+        ),
+      );
       await tester.pumpAndSettle();
       expect(
         find.text('Categorized daily expense management will appear here.'),

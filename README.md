@@ -35,7 +35,8 @@ A modern, offline-first personal finance management Android application built wi
 - **Completed**:
   - Phase 1 — Environment setup, `pockettrack` Flutter project initialization, feature-based folder structure, `PocketTrack` application identity, Light/Dark Material 3 themes, main navigation shell, and empty module destination screens.
   - Phase 2 — Dashboard UI (monthly available balance, income/expense/investment summaries, quick actions, monthly spending overview, and recent sample transactions).
-- **Next**: Phase 3 (awaiting approval).
+  - Phase 3 — Local Database Foundation (Drift SQLite setup, `Categories`, `Accounts`, and `Transactions` tables storing integer paise, versioned migration strategy, CRUD repository interfaces/implementations, and database tests).
+- **Next**: Phase 4 (awaiting approval).
 
 ## Setup Instructions
 

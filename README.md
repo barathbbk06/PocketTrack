@@ -1,0 +1,50 @@
+# PocketTrack
+
+A modern, offline-first personal finance management Android application built with Flutter, designed for tracking personal income, daily expenses, pocket money, investments, savings, borrowed/lent money, wallets, recurring expenses, and financial analytics in INR (₹).
+
+## Technology Stack
+
+| Component | Technology |
+|---|---|
+| Mobile Application | Flutter (Dart) |
+| Local Database | SQLite via Drift |
+| Initial Cloud Backend | Firebase (Auth, Cloud Firestore, Storage) *(abstracted for future self-hosted migration)* |
+| Receipt OCR | Google ML Kit |
+| Charts & Analytics | FL Chart |
+| Exports | `pdf`, `csv`, `excel` |
+| Notifications | `flutter_local_notifications` |
+| Security | `local_auth`, `flutter_secure_storage` |
+
+## Features Planned
+
+1. **Dashboard**: Monthly income, expenses, investments, remaining cash, recent transactions, and quick actions.
+2. **Income**: Pocket money, scholarships, internships, and other income sources.
+3. **Expenses**: Categorized daily expense tracking with add, edit, delete, and view support.
+4. **Investments**: Simple 4-field investment tracking (name, type, amount, date).
+5. **Wallets & Payment Methods**: Cash, Bank, UPI, cards, and internal transfers without double-counting.
+6. **Recurring Expenses**: Daily, weekly, monthly, and yearly schedules with reminders.
+7. **Savings**: Goal-based savings tracking with target amounts and dates.
+8. **Borrowed & Lent Money**: Liability and receivable tracking with partial repayment history.
+9. **Bill Scanner**: Camera/gallery receipt OCR with manual review and attachment.
+10. **Analytics**: Monthly overview, category donut chart, daily expense chart, and trends.
+11. **Reports & Export**: PDF, CSV, Excel, JSON backup, local and cloud restore.
+12. **Settings & Security**: Light/Dark theme, PIN & biometric lock, Google Sign-In, cloud sync.
+
+## Development Status
+
+- **Current Phase**: Repository & Version Control Setup (Pre-Phase 1)
+- Flutter/Dart project initialization pending Phase 1 approval.
+
+## Setup Instructions
+
+1. Ensure **Flutter SDK**, **Dart SDK**, **Java JDK 17+**, and **Android SDK** are installed and verified via `flutter doctor`.
+2. Clone this repository:
+   ```bash
+   git clone https://github.com/barathbbk06/PocketTrack.git
+   cd PocketTrack
+   ```
+3. Once Phase 1 is initialized, install dependencies and run:
+   ```bash
+   flutter pub get
+   flutter run
+   ```

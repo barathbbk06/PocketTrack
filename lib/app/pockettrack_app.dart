@@ -4,6 +4,7 @@ import '../core/constants/app_constants.dart';
 import '../core/database/app_database.dart';
 import '../core/database/repositories/account_repository.dart';
 import '../core/database/repositories/category_repository.dart';
+import '../core/database/repositories/savings_repository.dart';
 import '../core/database/repositories/transaction_repository.dart';
 import 'navigation/main_shell.dart';
 import 'theme/app_theme.dart';
@@ -26,6 +27,7 @@ class _PocketTrackAppState extends State<PocketTrackApp> {
   late final CategoryRepository _categoryRepository;
   late final AccountRepository _accountRepository;
   late final TransactionRepository _transactionRepository;
+  late final SavingsRepository _savingsRepository;
 
   @override
   void initState() {
@@ -39,6 +41,7 @@ class _PocketTrackAppState extends State<PocketTrackApp> {
     _categoryRepository = DriftCategoryRepository(_database);
     _accountRepository = DriftAccountRepository(_database);
     _transactionRepository = DriftTransactionRepository(_database);
+    _savingsRepository = DriftSavingsRepository(_database);
   }
 
   @override
@@ -72,6 +75,7 @@ class _PocketTrackAppState extends State<PocketTrackApp> {
         categoryRepository: _categoryRepository,
         accountRepository: _accountRepository,
         transactionRepository: _transactionRepository,
+        savingsRepository: _savingsRepository,
       ),
     );
   }

@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../core/database/repositories/account_repository.dart';
 import '../../core/database/repositories/category_repository.dart';
+import '../../core/database/repositories/savings_repository.dart';
 import '../../core/database/repositories/transaction_repository.dart';
 import '../../features/analytics/presentation/analytics_screen.dart';
 import '../../features/bill_scanner/presentation/bill_scanner_screen.dart';
@@ -103,6 +104,7 @@ enum AppDestination {
     required CategoryRepository categoryRepository,
     required AccountRepository accountRepository,
     required TransactionRepository transactionRepository,
+    required SavingsRepository savingsRepository,
   }) {
     return switch (this) {
       AppDestination.dashboard => const DashboardScreen(),
@@ -127,7 +129,9 @@ enum AppDestination {
         accountRepository: accountRepository,
         transactionRepository: transactionRepository,
       ),
-      AppDestination.savings => const SavingsScreen(),
+      AppDestination.savings => SavingsScreen(
+        savingsRepository: savingsRepository,
+      ),
       AppDestination.recurring => const RecurringScreen(),
       AppDestination.borrowedLent => const BorrowedLentScreen(),
       AppDestination.billScanner => const BillScannerScreen(),

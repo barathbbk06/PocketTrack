@@ -4,12 +4,22 @@ import 'package:drift/native.dart';
 import 'connection/native_connection.dart';
 import 'tables/accounts_table.dart';
 import 'tables/categories_table.dart';
+import 'tables/savings_contributions_table.dart';
+import 'tables/savings_goals_table.dart';
 import 'tables/transactions_table.dart';
 
 part 'app_database.g.dart';
 
 /// Central offline-first Drift SQLite database for PocketTrack.
-@DriftDatabase(tables: [Categories, Accounts, Transactions])
+@DriftDatabase(
+  tables: [
+    Categories,
+    Accounts,
+    Transactions,
+    SavingsGoals,
+    SavingsContributions,
+  ],
+)
 class AppDatabase extends _$AppDatabase {
   AppDatabase([QueryExecutor? executor])
     : super(executor ?? openPocketTrackConnection());
@@ -20,7 +30,7 @@ class AppDatabase extends _$AppDatabase {
   }
 
   @override
-  int get schemaVersion => 2;
+  int get schemaVersion => 3;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
@@ -30,6 +40,10 @@ class AppDatabase extends _$AppDatabase {
     onUpgrade: (Migrator m, int from, int to) async {
       if (from < 2) {
         await m.addColumn(transactions, transactions.sender);
+      }
+      if (from < 3) {
+        await m.createTable(savingsGoals);
+        await m.createTable(savingsContributions);
       }
     },
     beforeOpen: (OpeningDetails details) async {

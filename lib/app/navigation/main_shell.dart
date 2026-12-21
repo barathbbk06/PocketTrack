@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../core/constants/app_constants.dart';
 import '../../core/database/repositories/account_repository.dart';
 import '../../core/database/repositories/category_repository.dart';
+import '../../core/database/repositories/savings_repository.dart';
 import '../../core/database/repositories/transaction_repository.dart';
 import 'app_destination.dart';
 
@@ -15,6 +16,7 @@ class MainShell extends StatefulWidget {
     required this.categoryRepository,
     required this.accountRepository,
     required this.transactionRepository,
+    required this.savingsRepository,
   });
 
   final ThemeMode themeMode;
@@ -22,6 +24,7 @@ class MainShell extends StatefulWidget {
   final CategoryRepository categoryRepository;
   final AccountRepository accountRepository;
   final TransactionRepository transactionRepository;
+  final SavingsRepository savingsRepository;
 
   @override
   State<MainShell> createState() => _MainShellState();
@@ -118,6 +121,7 @@ class _MainShellState extends State<MainShell> {
           categoryRepository: widget.categoryRepository,
           accountRepository: widget.accountRepository,
           transactionRepository: widget.transactionRepository,
+          savingsRepository: widget.savingsRepository,
         ),
       ),
       bottomNavigationBar: NavigationBar(

@@ -122,7 +122,11 @@ enum AppDestination {
         transactionRepository: transactionRepository,
       ),
       AppDestination.analytics => const AnalyticsScreen(),
-      AppDestination.investments => const InvestmentsScreen(),
+      AppDestination.investments => InvestmentsScreen(
+        categoryRepository: categoryRepository,
+        accountRepository: accountRepository,
+        transactionRepository: transactionRepository,
+      ),
       AppDestination.savings => const SavingsScreen(),
       AppDestination.recurring => const RecurringScreen(),
       AppDestination.borrowedLent => const BorrowedLentScreen(),

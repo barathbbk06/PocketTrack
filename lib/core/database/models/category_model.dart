@@ -1,7 +1,8 @@
 /// Supported category types in PocketTrack.
 enum CategoryType {
   income,
-  expense;
+  expense,
+  investment;
 
   static CategoryType fromName(String value) {
     return CategoryType.values.firstWhere(

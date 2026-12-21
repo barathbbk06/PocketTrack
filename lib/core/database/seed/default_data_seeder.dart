@@ -33,6 +33,15 @@ class DefaultDataSeeder {
     'Other',
   ];
 
+  static const List<String> defaultInvestmentTypes = [
+    'Mutual Funds',
+    'Stocks',
+    'Gold',
+    'Silver',
+    'Fixed Deposits',
+    'Other',
+  ];
+
   Future<void> seedIncomeDefaultsIfEmpty() async {
     await _seedCategoriesIfEmpty(CategoryType.income, defaultIncomeSources);
     await _seedAccountsIfEmpty();
@@ -47,6 +56,14 @@ class DefaultDataSeeder {
   }
 
   Future<void> seedWalletDefaultsIfEmpty() async {
+    await _seedAccountsIfEmpty();
+  }
+
+  Future<void> seedInvestmentDefaultsIfEmpty() async {
+    await _seedCategoriesIfEmpty(
+      CategoryType.investment,
+      defaultInvestmentTypes,
+    );
     await _seedAccountsIfEmpty();
   }
 

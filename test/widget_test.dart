@@ -30,10 +30,7 @@ void main() {
       await tester.pumpAndSettle();
       await tester.tap(find.text('Investments'));
       await tester.pumpAndSettle();
-      expect(
-        find.text('Investment contributions and records will appear here.'),
-        findsOneWidget,
-      );
+      expect(find.text('No investments recorded'), findsOneWidget);
 
       // Toggle theme from system/light to dark.
       final materialAppBefore = tester.widget<MaterialApp>(

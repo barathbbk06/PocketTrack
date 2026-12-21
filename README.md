@@ -39,7 +39,8 @@ A modern, offline-first personal finance management Android application built wi
   - Phase 4 — Income Management (Drift v2 `sender` column migration, default income sources & accounts seeder, account balance computation, add/view/edit/delete income, source & date filtering, monthly total, and CRUD/UI tests).
   - Phase 5 — Expense Management (9 default expense categories, add/view/edit/delete expenses with Drift persistence, category & date filtering, monthly expense total, account balance updates, and CRUD/UI tests).
   - Phase 6 — Wallet Management (add/view/edit/archive Cash, Bank, UPI, and Other accounts, opening & computed balances, combined available balance, inter-account transfers without double-counting, account-wise history, and tests).
-- **Next**: Phase 7 (awaiting approval).
+  - Phase 7 — Investment Management (4-field investment tracking: name, type, amount invested, date; Mutual Funds, Stocks, Gold, Silver, Fixed Deposits, Other; account balance deduction without counting as expenses; type & date filtering; and tests).
+- **Next**: Phase 8 (awaiting approval).
 
 ## Setup Instructions
 

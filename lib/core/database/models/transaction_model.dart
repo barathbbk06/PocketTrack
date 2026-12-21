@@ -25,6 +25,7 @@ class TransactionModel {
     this.toAccountId,
     this.categoryId,
     required this.title,
+    this.sender,
     this.note,
     required this.transactionDate,
     this.createdAt,
@@ -38,6 +39,7 @@ class TransactionModel {
   final int? toAccountId;
   final int? categoryId;
   final String title;
+  final String? sender;
   final String? note;
   final DateTime transactionDate;
   final DateTime? createdAt;
@@ -51,6 +53,7 @@ class TransactionModel {
     int? toAccountId,
     int? categoryId,
     String? title,
+    String? sender,
     String? note,
     DateTime? transactionDate,
     DateTime? createdAt,
@@ -64,6 +67,7 @@ class TransactionModel {
       toAccountId: toAccountId ?? this.toAccountId,
       categoryId: categoryId ?? this.categoryId,
       title: title ?? this.title,
+      sender: sender ?? this.sender,
       note: note ?? this.note,
       transactionDate: transactionDate ?? this.transactionDate,
       createdAt: createdAt ?? this.createdAt,

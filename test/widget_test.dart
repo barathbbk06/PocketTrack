@@ -1,12 +1,15 @@
-import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:pockettrack/app/pockettrack_app.dart';
+import 'package:pockettrack/core/database/app_database.dart';
 
 void main() {
   testWidgets(
     'PocketTrack renders dashboard and supports navigation and theme toggle',
     (WidgetTester tester) async {
-      await tester.pumpWidget(const PocketTrackApp());
+      final db = AppDatabase.inMemory();
+      addTearDown(db.close);
+      await tester.pumpWidget(PocketTrackApp(database: db));
 
       // AppBar shows PocketTrack identity and Dashboard placeholder is visible.
       expect(find.text('PocketTrack'), findsOneWidget);

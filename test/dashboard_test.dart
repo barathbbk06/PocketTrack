@@ -1,6 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:pockettrack/app/pockettrack_app.dart';
+import 'package:pockettrack/core/database/app_database.dart';
 import 'package:pockettrack/core/utils/currency_formatter.dart';
 
 void main() {
@@ -16,7 +17,9 @@ void main() {
   testWidgets(
     'Dashboard UI displays summaries, actions, overview, and transactions',
     (WidgetTester tester) async {
-      await tester.pumpWidget(const PocketTrackApp());
+      final db = AppDatabase.inMemory();
+      addTearDown(db.close);
+      await tester.pumpWidget(PocketTrackApp(database: db));
 
       // Balance & summaries
       expect(find.text('Available Balance'), findsOneWidget);

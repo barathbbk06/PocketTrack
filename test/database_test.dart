@@ -25,9 +25,9 @@ void main() {
   });
 
   test(
-    'AppDatabase initializes at schemaVersion 1 with foreign keys enabled',
+    'AppDatabase initializes at schemaVersion 2 with foreign keys enabled',
     () async {
-      expect(db.schemaVersion, 1);
+      expect(db.schemaVersion, 2);
       final result = await db.customSelect('PRAGMA foreign_keys').getSingle();
       expect(result.data['foreign_keys'], 1);
     },

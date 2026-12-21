@@ -1,6 +1,9 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../../core/constants/app_constants.dart';
+import '../../core/database/repositories/account_repository.dart';
+import '../../core/database/repositories/category_repository.dart';
+import '../../core/database/repositories/transaction_repository.dart';
 import 'app_destination.dart';
 
 /// Primary navigation shell hosting the AppBar, NavigationDrawer, and NavigationBar.
@@ -9,10 +12,16 @@ class MainShell extends StatefulWidget {
     super.key,
     required this.themeMode,
     required this.onToggleTheme,
+    required this.categoryRepository,
+    required this.accountRepository,
+    required this.transactionRepository,
   });
 
   final ThemeMode themeMode;
   final VoidCallback onToggleTheme;
+  final CategoryRepository categoryRepository;
+  final AccountRepository accountRepository;
+  final TransactionRepository transactionRepository;
 
   @override
   State<MainShell> createState() => _MainShellState();
@@ -104,7 +113,13 @@ class _MainShellState extends State<MainShell> {
           ),
         ],
       ),
-      body: SafeArea(child: _current.buildScreen()),
+      body: SafeArea(
+        child: _current.buildScreen(
+          categoryRepository: widget.categoryRepository,
+          accountRepository: widget.accountRepository,
+          transactionRepository: widget.transactionRepository,
+        ),
+      ),
       bottomNavigationBar: NavigationBar(
         selectedIndex: bottomIndex >= 0 ? bottomIndex : 0,
         onDestinationSelected: (index) {

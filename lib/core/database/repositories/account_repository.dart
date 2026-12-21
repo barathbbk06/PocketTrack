@@ -2,6 +2,7 @@ import 'package:drift/drift.dart';
 
 import '../app_database.dart';
 import '../models/account_model.dart';
+import '../models/transaction_model.dart';
 
 /// Repository interface for managing wallets and payment accounts.
 abstract class AccountRepository {
@@ -9,6 +10,7 @@ abstract class AccountRepository {
   Future<AccountModel?> getById(int id);
   Future<List<AccountModel>> getAll({bool includeArchived = false});
   Stream<List<AccountModel>> watchAll({bool includeArchived = false});
+  Future<int> getBalancePaise(int accountId);
   Future<bool> update(AccountModel account);
   Future<int> delete(int id);
 }
@@ -62,6 +64,46 @@ class DriftAccountRepository implements AccountRepository {
     return query.watch().map(
       (rows) => rows.map(_toModel).toList(growable: false),
     );
+  }
+
+  @override
+  Future<int> getBalancePaise(int accountId) async {
+    final account = await getById(accountId);
+    if (account == null) {
+      throw ArgumentError('Account $accountId not found.');
+    }
+
+    final rows =
+        await (_db.select(_db.transactions)..where(
+              (t) =>
+                  t.accountId.equals(accountId) |
+                  t.toAccountId.equals(accountId),
+            ))
+            .get();
+
+    var balance = account.initialBalancePaise;
+    for (final row in rows) {
+      final type = TransactionType.fromName(row.type);
+      switch (type) {
+        case TransactionType.income:
+          if (row.accountId == accountId) {
+            balance += row.amountPaise;
+          }
+        case TransactionType.expense:
+        case TransactionType.investment:
+          if (row.accountId == accountId) {
+            balance -= row.amountPaise;
+          }
+        case TransactionType.transfer:
+          if (row.accountId == accountId) {
+            balance -= row.amountPaise;
+          }
+          if (row.toAccountId == accountId) {
+            balance += row.amountPaise;
+          }
+      }
+    }
+    return balance;
   }
 
   @override

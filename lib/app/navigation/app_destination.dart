@@ -1,5 +1,8 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../../core/database/repositories/account_repository.dart';
+import '../../core/database/repositories/category_repository.dart';
+import '../../core/database/repositories/transaction_repository.dart';
 import '../../features/analytics/presentation/analytics_screen.dart';
 import '../../features/bill_scanner/presentation/bill_scanner_screen.dart';
 import '../../features/dashboard/presentation/dashboard_screen.dart';
@@ -96,11 +99,19 @@ enum AppDestination {
   static List<AppDestination> get bottomNavItems =>
       values.where((item) => item.showInBottomNav).toList(growable: false);
 
-  Widget buildScreen() {
+  Widget buildScreen({
+    required CategoryRepository categoryRepository,
+    required AccountRepository accountRepository,
+    required TransactionRepository transactionRepository,
+  }) {
     return switch (this) {
       AppDestination.dashboard => const DashboardScreen(),
       AppDestination.expenses => const ExpensesScreen(),
-      AppDestination.income => const IncomeScreen(),
+      AppDestination.income => IncomeScreen(
+        categoryRepository: categoryRepository,
+        accountRepository: accountRepository,
+        transactionRepository: transactionRepository,
+      ),
       AppDestination.wallets => const WalletsScreen(),
       AppDestination.analytics => const AnalyticsScreen(),
       AppDestination.investments => const InvestmentsScreen(),

@@ -954,6 +954,15 @@ class $TransactionsTable extends Transactions
     type: DriftSqlType.string,
     requiredDuringInsert: true,
   );
+  static const VerificationMeta _senderMeta = const VerificationMeta('sender');
+  @override
+  late final GeneratedColumn<String> sender = GeneratedColumn<String>(
+    'sender',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
   static const VerificationMeta _noteMeta = const VerificationMeta('note');
   @override
   late final GeneratedColumn<String> note = GeneratedColumn<String>(
@@ -1008,6 +1017,7 @@ class $TransactionsTable extends Transactions
     toAccountId,
     categoryId,
     title,
+    sender,
     note,
     transactionDate,
     createdAt,
@@ -1078,6 +1088,12 @@ class $TransactionsTable extends Transactions
     } else if (isInserting) {
       context.missing(_titleMeta);
     }
+    if (data.containsKey('sender')) {
+      context.handle(
+        _senderMeta,
+        sender.isAcceptableOrUnknown(data['sender']!, _senderMeta),
+      );
+    }
     if (data.containsKey('note')) {
       context.handle(
         _noteMeta,
@@ -1144,6 +1160,10 @@ class $TransactionsTable extends Transactions
         DriftSqlType.string,
         data['${effectivePrefix}title'],
       )!,
+      sender: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}sender'],
+      ),
       note: attachedDatabase.typeMapping.read(
         DriftSqlType.string,
         data['${effectivePrefix}note'],
@@ -1177,6 +1197,7 @@ class Transaction extends DataClass implements Insertable<Transaction> {
   final int? toAccountId;
   final int? categoryId;
   final String title;
+  final String? sender;
   final String? note;
   final DateTime transactionDate;
   final DateTime createdAt;
@@ -1189,6 +1210,7 @@ class Transaction extends DataClass implements Insertable<Transaction> {
     this.toAccountId,
     this.categoryId,
     required this.title,
+    this.sender,
     this.note,
     required this.transactionDate,
     required this.createdAt,
@@ -1208,6 +1230,9 @@ class Transaction extends DataClass implements Insertable<Transaction> {
       map['category_id'] = Variable<int>(categoryId);
     }
     map['title'] = Variable<String>(title);
+    if (!nullToAbsent || sender != null) {
+      map['sender'] = Variable<String>(sender);
+    }
     if (!nullToAbsent || note != null) {
       map['note'] = Variable<String>(note);
     }
@@ -1230,6 +1255,9 @@ class Transaction extends DataClass implements Insertable<Transaction> {
           ? const Value.absent()
           : Value(categoryId),
       title: Value(title),
+      sender: sender == null && nullToAbsent
+          ? const Value.absent()
+          : Value(sender),
       note: note == null && nullToAbsent ? const Value.absent() : Value(note),
       transactionDate: Value(transactionDate),
       createdAt: Value(createdAt),
@@ -1250,6 +1278,7 @@ class Transaction extends DataClass implements Insertable<Transaction> {
       toAccountId: serializer.fromJson<int?>(json['toAccountId']),
       categoryId: serializer.fromJson<int?>(json['categoryId']),
       title: serializer.fromJson<String>(json['title']),
+      sender: serializer.fromJson<String?>(json['sender']),
       note: serializer.fromJson<String?>(json['note']),
       transactionDate: serializer.fromJson<DateTime>(json['transactionDate']),
       createdAt: serializer.fromJson<DateTime>(json['createdAt']),
@@ -1267,6 +1296,7 @@ class Transaction extends DataClass implements Insertable<Transaction> {
       'toAccountId': serializer.toJson<int?>(toAccountId),
       'categoryId': serializer.toJson<int?>(categoryId),
       'title': serializer.toJson<String>(title),
+      'sender': serializer.toJson<String?>(sender),
       'note': serializer.toJson<String?>(note),
       'transactionDate': serializer.toJson<DateTime>(transactionDate),
       'createdAt': serializer.toJson<DateTime>(createdAt),
@@ -1282,6 +1312,7 @@ class Transaction extends DataClass implements Insertable<Transaction> {
     Value<int?> toAccountId = const Value.absent(),
     Value<int?> categoryId = const Value.absent(),
     String? title,
+    Value<String?> sender = const Value.absent(),
     Value<String?> note = const Value.absent(),
     DateTime? transactionDate,
     DateTime? createdAt,
@@ -1294,6 +1325,7 @@ class Transaction extends DataClass implements Insertable<Transaction> {
     toAccountId: toAccountId.present ? toAccountId.value : this.toAccountId,
     categoryId: categoryId.present ? categoryId.value : this.categoryId,
     title: title ?? this.title,
+    sender: sender.present ? sender.value : this.sender,
     note: note.present ? note.value : this.note,
     transactionDate: transactionDate ?? this.transactionDate,
     createdAt: createdAt ?? this.createdAt,
@@ -1314,6 +1346,7 @@ class Transaction extends DataClass implements Insertable<Transaction> {
           ? data.categoryId.value
           : this.categoryId,
       title: data.title.present ? data.title.value : this.title,
+      sender: data.sender.present ? data.sender.value : this.sender,
       note: data.note.present ? data.note.value : this.note,
       transactionDate: data.transactionDate.present
           ? data.transactionDate.value
@@ -1333,6 +1366,7 @@ class Transaction extends DataClass implements Insertable<Transaction> {
           ..write('toAccountId: $toAccountId, ')
           ..write('categoryId: $categoryId, ')
           ..write('title: $title, ')
+          ..write('sender: $sender, ')
           ..write('note: $note, ')
           ..write('transactionDate: $transactionDate, ')
           ..write('createdAt: $createdAt, ')
@@ -1350,6 +1384,7 @@ class Transaction extends DataClass implements Insertable<Transaction> {
     toAccountId,
     categoryId,
     title,
+    sender,
     note,
     transactionDate,
     createdAt,
@@ -1366,6 +1401,7 @@ class Transaction extends DataClass implements Insertable<Transaction> {
           other.toAccountId == this.toAccountId &&
           other.categoryId == this.categoryId &&
           other.title == this.title &&
+          other.sender == this.sender &&
           other.note == this.note &&
           other.transactionDate == this.transactionDate &&
           other.createdAt == this.createdAt &&
@@ -1380,6 +1416,7 @@ class TransactionsCompanion extends UpdateCompanion<Transaction> {
   final Value<int?> toAccountId;
   final Value<int?> categoryId;
   final Value<String> title;
+  final Value<String?> sender;
   final Value<String?> note;
   final Value<DateTime> transactionDate;
   final Value<DateTime> createdAt;
@@ -1392,6 +1429,7 @@ class TransactionsCompanion extends UpdateCompanion<Transaction> {
     this.toAccountId = const Value.absent(),
     this.categoryId = const Value.absent(),
     this.title = const Value.absent(),
+    this.sender = const Value.absent(),
     this.note = const Value.absent(),
     this.transactionDate = const Value.absent(),
     this.createdAt = const Value.absent(),
@@ -1405,6 +1443,7 @@ class TransactionsCompanion extends UpdateCompanion<Transaction> {
     this.toAccountId = const Value.absent(),
     this.categoryId = const Value.absent(),
     required String title,
+    this.sender = const Value.absent(),
     this.note = const Value.absent(),
     required DateTime transactionDate,
     this.createdAt = const Value.absent(),
@@ -1422,6 +1461,7 @@ class TransactionsCompanion extends UpdateCompanion<Transaction> {
     Expression<int>? toAccountId,
     Expression<int>? categoryId,
     Expression<String>? title,
+    Expression<String>? sender,
     Expression<String>? note,
     Expression<DateTime>? transactionDate,
     Expression<DateTime>? createdAt,
@@ -1435,6 +1475,7 @@ class TransactionsCompanion extends UpdateCompanion<Transaction> {
       if (toAccountId != null) 'to_account_id': toAccountId,
       if (categoryId != null) 'category_id': categoryId,
       if (title != null) 'title': title,
+      if (sender != null) 'sender': sender,
       if (note != null) 'note': note,
       if (transactionDate != null) 'transaction_date': transactionDate,
       if (createdAt != null) 'created_at': createdAt,
@@ -1450,6 +1491,7 @@ class TransactionsCompanion extends UpdateCompanion<Transaction> {
     Value<int?>? toAccountId,
     Value<int?>? categoryId,
     Value<String>? title,
+    Value<String?>? sender,
     Value<String?>? note,
     Value<DateTime>? transactionDate,
     Value<DateTime>? createdAt,
@@ -1463,6 +1505,7 @@ class TransactionsCompanion extends UpdateCompanion<Transaction> {
       toAccountId: toAccountId ?? this.toAccountId,
       categoryId: categoryId ?? this.categoryId,
       title: title ?? this.title,
+      sender: sender ?? this.sender,
       note: note ?? this.note,
       transactionDate: transactionDate ?? this.transactionDate,
       createdAt: createdAt ?? this.createdAt,
@@ -1494,6 +1537,9 @@ class TransactionsCompanion extends UpdateCompanion<Transaction> {
     if (title.present) {
       map['title'] = Variable<String>(title.value);
     }
+    if (sender.present) {
+      map['sender'] = Variable<String>(sender.value);
+    }
     if (note.present) {
       map['note'] = Variable<String>(note.value);
     }
@@ -1519,6 +1565,7 @@ class TransactionsCompanion extends UpdateCompanion<Transaction> {
           ..write('toAccountId: $toAccountId, ')
           ..write('categoryId: $categoryId, ')
           ..write('title: $title, ')
+          ..write('sender: $sender, ')
           ..write('note: $note, ')
           ..write('transactionDate: $transactionDate, ')
           ..write('createdAt: $createdAt, ')
@@ -2114,6 +2161,7 @@ typedef $$TransactionsTableCreateCompanionBuilder =
       Value<int?> toAccountId,
       Value<int?> categoryId,
       required String title,
+      Value<String?> sender,
       Value<String?> note,
       required DateTime transactionDate,
       Value<DateTime> createdAt,
@@ -2128,6 +2176,7 @@ typedef $$TransactionsTableUpdateCompanionBuilder =
       Value<int?> toAccountId,
       Value<int?> categoryId,
       Value<String> title,
+      Value<String?> sender,
       Value<String?> note,
       Value<DateTime> transactionDate,
       Value<DateTime> createdAt,
@@ -2216,6 +2265,11 @@ class $$TransactionsTableFilterComposer
 
   ColumnFilters<String> get title => $composableBuilder(
     column: $table.title,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get sender => $composableBuilder(
+    column: $table.sender,
     builder: (column) => ColumnFilters(column),
   );
 
@@ -2338,6 +2392,11 @@ class $$TransactionsTableOrderingComposer
     builder: (column) => ColumnOrderings(column),
   );
 
+  ColumnOrderings<String> get sender => $composableBuilder(
+    column: $table.sender,
+    builder: (column) => ColumnOrderings(column),
+  );
+
   ColumnOrderings<String> get note => $composableBuilder(
     column: $table.note,
     builder: (column) => ColumnOrderings(column),
@@ -2450,6 +2509,9 @@ class $$TransactionsTableAnnotationComposer
 
   GeneratedColumn<String> get title =>
       $composableBuilder(column: $table.title, builder: (column) => column);
+
+  GeneratedColumn<String> get sender =>
+      $composableBuilder(column: $table.sender, builder: (column) => column);
 
   GeneratedColumn<String> get note =>
       $composableBuilder(column: $table.note, builder: (column) => column);
@@ -2574,6 +2636,7 @@ class $$TransactionsTableTableManager
                 Value<int?> toAccountId = const Value.absent(),
                 Value<int?> categoryId = const Value.absent(),
                 Value<String> title = const Value.absent(),
+                Value<String?> sender = const Value.absent(),
                 Value<String?> note = const Value.absent(),
                 Value<DateTime> transactionDate = const Value.absent(),
                 Value<DateTime> createdAt = const Value.absent(),
@@ -2586,6 +2649,7 @@ class $$TransactionsTableTableManager
                 toAccountId: toAccountId,
                 categoryId: categoryId,
                 title: title,
+                sender: sender,
                 note: note,
                 transactionDate: transactionDate,
                 createdAt: createdAt,
@@ -2600,6 +2664,7 @@ class $$TransactionsTableTableManager
                 Value<int?> toAccountId = const Value.absent(),
                 Value<int?> categoryId = const Value.absent(),
                 required String title,
+                Value<String?> sender = const Value.absent(),
                 Value<String?> note = const Value.absent(),
                 required DateTime transactionDate,
                 Value<DateTime> createdAt = const Value.absent(),
@@ -2612,6 +2677,7 @@ class $$TransactionsTableTableManager
                 toAccountId: toAccountId,
                 categoryId: categoryId,
                 title: title,
+                sender: sender,
                 note: note,
                 transactionDate: transactionDate,
                 createdAt: createdAt,

@@ -22,6 +22,7 @@ class Transactions extends Table {
     onDelete: KeyAction.setNull,
   )();
   TextColumn get title => text().withLength(min: 1, max: 120)();
+  TextColumn get sender => text().nullable()();
   TextColumn get note => text().nullable()();
   DateTimeColumn get transactionDate => dateTime()();
   DateTimeColumn get createdAt => dateTime().withDefault(currentDateAndTime)();
